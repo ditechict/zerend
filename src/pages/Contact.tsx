@@ -11,6 +11,7 @@ import { useSearchParams } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import Footer from '@/components/Footer';
 import { siteBrand } from '@/lib/siteBrand';
+import StorefrontLoop from '@/components/StorefrontLoop';
 
 const contactSchema = z.object({
   name: z.string()
@@ -143,6 +144,13 @@ const Contact = () => {
                     </div>
                   </CardContent>
                 </Card>
+
+                <figure className="max-w-xs">
+                  <StorefrontLoop />
+                  <figcaption className="mt-3 text-sm text-muted-foreground">
+                    Look for our sage-green front on Bolton Crescent.
+                  </figcaption>
+                </figure>
               </div>
 
               {/* Contact Form */}

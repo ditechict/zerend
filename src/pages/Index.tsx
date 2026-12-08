@@ -3,6 +3,7 @@ import Hero from '@/components/Hero';
 import Footer from '@/components/Footer';
 import MenuSection from '@/components/MenuSection';
 import GuestSpotlightCarousel from '@/components/GuestSpotlightCarousel';
+import FindUsStrip from '@/components/FindUsStrip';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
@@ -60,6 +61,9 @@ const Index = () => {
 
       {/* Guest spotlight */}
       <GuestSpotlightCarousel />
+
+      {/* Find us */}
+      <FindUsStrip />
 
       {/* Call to Action */}
       <section className="py-20 hero-gradient text-primary-foreground">
