@@ -11,7 +11,7 @@ import { z } from 'zod';
 import { supabase } from '@/integrations/supabase/client';
 import { cn } from '@/lib/utils';
 import { Switch } from '@/components/ui/switch';
-import { chefPlating } from '@/lib/siteMedia';
+import { GUEST_MOMENTS } from '@/lib/images';
 
 const MIN_GUESTS = 10;
 const MAX_GUESTS = 500;
@@ -200,18 +200,7 @@ const Quote = () => {
                   </CardContent>
                 </Card>
                 <div className="border-t border-border pt-8">
-                  <picture>
-                    <source srcSet={chefPlating.webp} type="image/webp" />
-                    <img
-                      src={chefPlating.jpg}
-                      alt={chefPlating.alt}
-                      width={chefPlating.width}
-                      height={chefPlating.height}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full max-w-sm aspect-[4/5] object-cover rounded-lg mb-6"
-                    />
-                  </picture>
+                  <img src={GUEST_MOMENTS[0].src} alt={GUEST_MOMENTS[0].alt} loading="lazy" className="w-full aspect-[16/9] object-cover object-[center_45%] mb-6" />
                   <div className="flex items-start justify-between gap-4">
                     <div>
                       <h2 className="font-display text-3xl text-primary mb-2">Private Tasting &amp; Menu Consultation</h2>

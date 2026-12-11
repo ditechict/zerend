@@ -8,7 +8,6 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { useGalleryImages } from '@/hooks/useContent';
 import { guestMomentForRef } from '@/lib/images';
-import { DISH_STILLS, diningVlog } from '@/lib/siteMedia';
 
 const Gallery = () => {
   const [filter, setFilter] = useState('all');
@@ -42,70 +41,8 @@ const Gallery = () => {
           </div>
         </div>
 
-        <section className="py-20 bg-card" aria-labelledby="gallery-watch">
-          <div className="container mx-auto px-4">
-            <div className="grid items-center gap-10 md:grid-cols-[minmax(0,320px)_1fr] lg:gap-16">
-              <video
-                className="block w-full max-w-xs mx-auto aspect-[9/16] rounded-lg shadow-soft bg-muted object-cover"
-                controls
-                playsInline
-                preload="none"
-                poster={diningVlog.poster.jpg}
-                width={diningVlog.width}
-                height={diningVlog.height}
-                aria-label={`${diningVlog.title} video`}
-              >
-                <source src={diningVlog.mp4} type="video/mp4" />
-              </video>
-              <div className="text-center md:text-left">
-                <p className="text-sm uppercase tracking-[0.2em] text-accent mb-3">Watch</p>
-                <h2 id="gallery-watch" className="text-3xl md:text-4xl font-display font-light mb-4 text-primary">
-                  {diningVlog.title}
-                </h2>
-                <p className="text-lg text-muted-foreground max-w-xl mx-auto md:mx-0">{diningVlog.description}</p>
-                <p className="text-sm text-muted-foreground mt-4">{diningVlog.durationLabel} · sound on</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="py-20" aria-labelledby="gallery-plates">
-          <div className="container mx-auto px-4">
-            <h2 id="gallery-plates" className="text-3xl md:text-4xl font-display font-light mb-10 text-center text-primary">
-              From the kitchen
-            </h2>
-            <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-6 lg:gap-6">
-              {DISH_STILLS.map((dish) => (
-                <Button
-                  key={dish.id}
-                  type="button"
-                  variant="ghost"
-                  className="group block h-auto w-full rounded-lg p-0 overflow-hidden text-left shadow-soft focus-visible:ring-2 focus-visible:ring-accent"
-                  onClick={() => setLightbox({ src: dish.jpg, title: dish.title, caption: dish.caption, alt: dish.alt })}
-                  aria-label={`View ${dish.title} larger`}
-                >
-                  <picture>
-                    <source srcSet={dish.webp} type="image/webp" />
-                    <img
-                      src={dish.jpg}
-                      alt={dish.alt}
-                      width={dish.width}
-                      height={dish.height}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full aspect-[4/5] object-cover transition-smooth group-hover:scale-105"
-                    />
-                  </picture>
-                  <span className="block bg-card p-3 text-sm font-medium text-primary whitespace-normal">{dish.title}</span>
-                </Button>
-              ))}
-            </div>
-          </div>
-        </section>
-
         <section className="py-20 subtle-gradient">
           <div className="container mx-auto px-4">
-            <h2 className="text-3xl md:text-4xl font-display font-light mb-10 text-center text-primary">Guest moments</h2>
             <div className="flex flex-wrap justify-center gap-3 mb-12">
               <Button variant={filter === 'all' ? 'default' : 'outline'} onClick={() => setFilter('all')}>
                 All

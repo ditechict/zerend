@@ -8,4 +8,3 @@
 - Public menu highlights use only confirmed café descriptions and omit unverified prices until Zeren's live menu is confirmed, so obsolete catalogue records are not misrepresented.
 - Vercel deployments use the root SPA rewrite configuration to serve client-side routes from index.html; managed `/__l5e/` photo pointers resolve to the public Lovable media origin so rewrites cannot return HTML for image requests.
 - Storefront media (loop, poster, still) is served from `public/media` and referenced through `src/lib/storefrontMedia.ts`, so it loads on any static host; the loop is muted, pauses off-screen, and falls back to the poster for reduced-motion visitors.
-- Gallery video, dish stills and the catering chef-plating still are also served from `public/media`, referenced through `src/lib/siteMedia.ts`. The gallery video uses `preload="none"` with a poster so it costs nothing until played.
