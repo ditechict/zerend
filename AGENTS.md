@@ -7,3 +7,4 @@
 - Public brand identity and verified visit details are centralized in a shared site configuration so page copy cannot drift between the header, footer, and contact views.
 - Public menu highlights use only confirmed café descriptions and omit unverified prices until Zeren's live menu is confirmed, so obsolete catalogue records are not misrepresented.
 - Vercel deployments use the root SPA rewrite configuration to serve client-side routes from index.html; managed `/__l5e/` photo pointers resolve to the public Lovable media origin so rewrites cannot return HTML for image requests.
+- Storefront media (loop, poster, still) is served from `public/media` and referenced through `src/lib/storefrontMedia.ts`, so it loads on any static host; the loop is muted, pauses off-screen, and falls back to the poster for reduced-motion visitors.
